@@ -6,6 +6,14 @@
   // nodejs_compat lets the old Netlify function code (Resend SDK, Buffer, process.env) run unchanged.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Live domain: these routes take over once the zone is active on Cloudflare (nameservers switched).
+  // The DNS records for the apex and www must stay proxied (orange cloud).
+  "routes": [
+    { "pattern": "sherrihaskell.com/*", "zone_name": "sherrihaskell.com" },
+    { "pattern": "www.sherrihaskell.com/*", "zone_name": "sherrihaskell.com" }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     // Built by `npm run build:cf`.
     "directory": "./dist",
