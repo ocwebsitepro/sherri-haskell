@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sherrihaskell-com",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat lets the old Netlify function code (Resend SDK, Buffer, process.env) run unchanged.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    // Built by `npm run build:cf`.
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+  // Secrets (Cloudflare dashboard, never in this file): RESEND_API_KEY and any optional sender/recipient settings used on Netlify.
+}

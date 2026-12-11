@@ -5,5 +5,9 @@
   "description": "Sherri Haskell | Medicare Strategic Specialist website",
   "dependencies": {
     "resend": "^4.8.0"
+  },
+  "scripts": {
+    "build:cf": "node scripts-build-cf.mjs",
+    "deploy": "npm run build:cf && wrangler deploy"
   }
 }
